@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Arte de Pulir: Guía de Edición Profesional</title>
+    <style>
+        :root {
+            --bg-color: #fdfbf7; /* Color crema suave tipo papel */
+            --text-color: #333333;
+            --accent-color: #8b5e3c;
+            --sidebar-width: 280px;
+            --font-body: "Georgia", "Times New Roman", serif;
+            --font-heading: "Helvetica Neue", "Arial", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #f4f0e6;
+            border-right: 1px solid #dcdcdc;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .book-title {
+            font-family: var(--font-heading);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin-bottom: 10px;
+        }
+
+        .toc button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            color: #555;
+            text-align: left;
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .toc button:hover {
+            background-color: rgba(139, 94, 60, 0.1);
+            color: var(--accent-color);
+        }
+
+        .toc button.active {
+            background-color: var(--accent-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Main Content Area */
+        .content-area {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 3rem 10%;
+            scroll-behavior: smooth;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .chapter {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            max-width: 800px; /* Ancho de lectura óptimo */
+            margin: 0 auto;
+        }
+
+        .chapter.active {
+            display: block;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #222;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #444;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background-color: #fff;
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-style: italic;
+        }
+
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        .footer-nav {
+            margin-top: 4rem;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #ddd;
+            padding-top: 2rem;
+        }
+
+        .nav-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+        }
+
+        .nav-btn:hover {
+            background-color: #6d4a2f;
+        }
+
+        .nav-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow: auto;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #dcdcdc;
+                padding: 1rem;
+            }
+
+            .content-area {
+                padding: 1.5rem;
+            }
+
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar / Table of Contents -->
+    <nav class="sidebar">
+        <div class="book-title">El Arte de Pulir</div>
+        <div class="toc">
+            <ul>
+                <li><button onclick="showChapter('intro')" class="active">Introducción</button></li>
+                <li><button onclick="showChapter('ch1')">1. El Rol del Editor</button></li>
+                <li><button onclick="showChapter('ch2')">2. Corrección de Estilo</button></li>
+                <li><button onclick="showChapter('ch3')">3. Corrección Ortotipográfica</button></li>
+                <li><button onclick="showChapter('ch4')">4. Ambigüedades y Dudas</button></li>
+                <li><button onclick="showChapter('ch5')">5. Coherencia y Verdad</button></li>
+                <li><button onclick="showChapter('ch6')">6. Herramientas y Recursos</button></li>
+                <li><button onclick="showChapter('conclusion')">Conclusión</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content-area">
+        
+        <!-- INTRODUCCIÓN -->
+        <article id="intro" class="chapter active">
+            <h1>Introducción: Tu Libro es un Diamante en Bruto</h1>
+            <p>Escribir un libro requiere inspiración, disciplina y valentía. Pero publicarlo requiere algo más: <strong>profesionalismo</strong>. Muchos autores noveles creen que terminar el último capítulo significa que el trabajo está hecho. La realidad es que apenas ha comenzado la fase que transformará un borrador en una obra de arte: la edición.</p>
+            <p>Este libro electrónico está diseñado para guiarte a través del laberinto invisible de la edición profesional. No hablaremos de marketing ni de ventas, sino de la artesanía de la palabra. Exploraremos cómo un editor profesional disecciona tu texto no para criticarlo, sino para elevarlo.</p>
+            <div class="highlight-box">
+                "Editar no es corregir errores; es encontrar la mejor versión posible de la historia que el autor quiere contar."
+            </div>
+            <p>Aprenderás a distinguir entre los diferentes niveles de intervención, desde la macroestructura hasta la microcirugía de una coma mal puesta. Prepárate para ver tu manuscrito con nuevos ojos.</p>
+        </article>
+
+        <!-- CAPÍTULO 1 -->
+        <article id="ch1" class="chapter">
+            <h1>Capítulo 1: El Editor no es tu Enemigo</h1>
+            <p>Existe un mito común de que el editor es un profesor frustrado con un bolígrafo rojo, ansioso por suspender tu trabajo. Nada más lejos de la realidad. Un editor profesional es tu primer lector crítico y tu mejor aliado.</p>
+            
+            <h2>La Objetividad: El Superpoder del Editor</h2>
+            <p>Como autor, sufres de "ceguera de taller". Has leído tu texto tantas veces que tu cerebro rellena automáticamente los huecos de información y corrige inconscientemente los errores tipográficos. Sabes lo que <em>quisiste</em> decir, pero un lector solo sabe lo que <em>realmente</em> está escrito.</p>
+            <p>El editor aporta una mirada fresca y técnica. Su trabajo se divide en varias fases, que suelen confundirse, pero que tienen objetivos muy distintos:</p>
+            <ul>
+                <li><strong>Editing (Developmental Editing):</strong> Evaluación estructural. ¿Funciona la trama? ¿Los personajes son coherentes?</li>
+                <li><strong>Corrección de Estilo:</strong> Fluidez, vocabulario y tono.</li>
+                <li><strong>Corrección Ortotipográfica:</strong> La capa final de pulido técnico.</li>
+            </ul>
+            <p>En este libro nos centraremos en las dos últimas, que son las más técnicas y donde más errores cometen los autores independientes.</p>
+        </article>
+
+        <!-- CAPÍTULO 2 -->
+        <article id="ch2" class="chapter">
+            <h1>Capítulo 2: La Corrección de Estilo</h1>
+            <p>La corrección de estilo es una intervención profunda en el texto. No se trata de si una palabra está bien escrita según el diccionario, sino de si es la palabra <strong>precisa</strong> para lo que se quiere transmitir.</p>
+
+            <h2>Objetivos Principales</h2>
+            <ol>
+                <li><strong>Limpieza y Claridad:</strong> Eliminar la "paja". Adverbios terminados en <em>-mente</em> que sobran, adjetivos redundantes (ej: "subir arriba") y frases laberínticas.</li>
+                <li><strong>Riqueza Léxica:</strong> Evitar la repetición constante de palabras (pobreza de vocabulario). El editor sugiere sinónimos o reestructura frases para evitar cacofonías (sonidos desagradables o rimas internas accidentales).</li>
+                <li><strong>Coherencia del Tono:</strong> Asegurar que un personaje que habla como un erudito en el capítulo 1 no hable como un adolescente en el capítulo 5 sin justificación.</li>
+            </ol>
+
+            <div class="highlight-box">
+                <strong>Ejemplo práctico:</strong><br>
+                <em>Original:</em> "Juan corrió rápidamente hacia la casa que era muy grande y entró dentro de ella con miedo."<br>
+                <em>Editado:</em> "Juan corrió hacia la mansión y entró aterrorizado."
+            </div>
+
+            <h2>Lo que NO hace el corrector de estilo</h2>
+            <p>Un buen corrector de estilo jamás debe reescribir tu libro hasta el punto de borrar tu voz de autor. Su trabajo es quitar el ruido para que tu voz suene más clara. Si terminas leyendo el libro y suena a otra persona, el editor se ha extralimitado.</p>
+        </article>
+
+        <!-- CAPÍTULO 3 -->
+        <article id="ch3" class="chapter">
+            <h1>Capítulo 3: La Corrección Ortotipográfica</h1>
+            <p>Aquí entramos en el terreno de las reglas estrictas. Si la corrección de estilo es arte, la ortotipografía es ingeniería y ley. Es el paso final antes de maquetar.</p>
+            
+            <h2>Más allá de la ortografía</h2>
+            <p>Muchos autores dicen: <em>"Mi cuñado es profesor de lengua, él me lo revisa"</em>. Grave error. La ortotipografía incluye normas que no se enseñan en la escuela, sino en el mundo editorial profesional.</p>
+
+            <h2>Los 4 Pilares de la Ortotipografía</h2>
+            <ul>
+                <li><strong>1. Ortografía y Gramática:</strong> Tildes, concordancia de género y número, uso correcto de tiempos verbales.</li>
+                <li><strong>2. Puntuación y Sintaxis:</strong> El uso correcto de las comas (¡no las respiratorias, sino las gramaticales!), el punto y coma, y los dos puntos.</li>
+                <li><strong>3. Tipografía:</strong>
+                    <ul>
+                        <li>Uso correcto de cursivas (para extranjerismos, metalingüística, títulos de obras).</li>
+                        <li>Uso de negritas (generalmente prohibidas en narrativa literaria).</li>
+                        <li>Versalitas (para siglas, a veces, o números romanos en siglos según el manual de estilo).</li>
+                    </ul>
+                </li>
+                <li><strong>4. Unificación de Criterios:</strong> Decidir si escribirás "superhéroe" o "super-héroe" (la RAE dice lo primero) y mantenerlo en las 300 páginas. Decidir cómo se escriben las horas (10:00 h, 10 a. m.), las fechas, etc.</li>
+            </ul>
+
+            <h2>El infierno de los diálogos</h2>
+            <p>El error número uno en manuscritos en español es el mal uso de la raya de diálogo (—). No es un guion corto (-), ni un guion medio (–). Es una raya larga. Además, las reglas de puntuación en los incisos del narrador son complejas.</p>
+            
+            <p><em>Incorrecto:</em> —Hola -dijo ella-.<br>
+            <em>Correcto:</em> —Hola —dijo ella.</p>
+        </article>
+
+        <!-- CAPÍTULO 4 -->
+        <article id="ch4" class="chapter">
+            <h1>Capítulo 4: Ambigüedades y Dudas</h1>
+            <p>Más allá de la gramática y el estilo, existe una zona gris donde el editor actúa casi como un detective: la gestión de la ambigüedad. Uno de los enemigos más silenciosos del escritor es la ambigüedad no intencionada, donde el autor sabe lo que quiere decir, pero la sintaxis dice otra cosa.</p>
+
+            <h2>La Guerra contra la Anfibología</h2>
+            <p>La anfibología ocurre cuando una frase puede interpretarse de dos maneras distintas debido a su construcción gramatical.</p>
+            <p><strong>El caso clásico:</strong> <em>"Vimos a Juan paseando."</em></p>
+            <p>¿Quién paseaba? ¿Nosotros mientras veíamos a Juan, o Juan mientras lo veíamos? El editor debe detectar esto y proponer una solución basada en el contexto:</p>
+            <ul>
+                <li><em>"Mientras paseábamos, vimos a Juan."</em> (Nosotros paseábamos).</li>
+                <li><em>"Vimos que Juan estaba paseando."</em> (Juan paseaba).</li>
+            </ul>
+
+            <h2>Localismos y "Falsos Errores"</h2>
+            <p>Un punto crítico en la edición en español es la variante dialectal. Lo que en España es correcto, en México puede sonar extraño o incluso vulgar, y viceversa.</p>
+            <p>El editor debe respetar el origen del autor o el escenario de la novela. Corregir un "ustedes se pararon" (Latinoamérica) por un "vosotros os pusisteis de pie" (España) cuando el personaje es argentino, no es corregir; es destrozar la verosimilitud. La ambigüedad cultural se resuelve definiendo el <strong>público objetivo</strong> antes de empezar a editar.</p>
+
+            <h2>¿Qué hacer ante la duda? La "Nota al Autor"</h2>
+            <p>A veces, el editor se encuentra con frases donde el contexto no aclara la ambigüedad, o donde un dato parece erróneo (factual). Aquí entra la ética profesional:</p>
+            <ul>
+                <li><strong>Nunca adivinar:</strong> Si el editor cambia el sentido basándose en una suposición, puede arruinar la trama o la intención original.</li>
+                <li><strong>El uso de Comentarios:</strong> Ante una ambigüedad irresoluble, el editor deja una nota al margen en el software (Word/Docs): <em>"¿Te refieres a X o a Y? Por favor, aclara para reescribir."</em></li>
+                <li><strong>Respetar la "Ambigüedad Intencional":</strong> A veces, en literatura, el autor <em>quiere</em> ser ambiguo. El editor debe preguntar antes de "corregir" algo que era un recurso literario deliberado.</li>
+            </ul>
+        </article>
+
+        <!-- CAPÍTULO 5 (NUEVO) -->
+        <article id="ch5" class="chapter">
+            <h1>Capítulo 5: Coherencia, Tiempo y Verdad</h1>
+            <p>Un libro puede tener una ortografía perfecta y un estilo exquisito, pero si falla en su lógica interna, el lector perderá la fe en la historia. Aquí entramos en el terreno del <strong>"Raccord"</strong> y la verosimilitud.</p>
+
+            <h2>El "Raccord" o Continuidad</h2>
+            <p>Tomado del cine, este término se refiere a la coherencia entre escenas. Los errores de continuidad son más comunes de lo que crees:</p>
+            <ul>
+                <li><strong>Raccord Físico:</strong> Un personaje tiene ojos azules en el capítulo 1 y marrones en el 10. O entra a una habitación con sombrero, se sienta a comer, y sale rascándose la cabeza (sin haberse quitado nunca el sombrero).</li>
+                <li><strong>Raccord Cronológico:</strong> La novela empieza un lunes, pasan "dos días", y de repente los personajes dicen que es domingo. El manejo del tiempo es uno de los talones de Aquiles de muchos escritores.</li>
+            </ul>
+
+            <h2>Verificación de Datos (Fact-checking)</h2>
+            <p>Incluso en la ficción, la realidad impone sus leyes (a menos que escribas fantasía y definas leyes nuevas). El editor debe tener el "radar" encendido para detectar:</p>
+            <ul>
+                <li><strong>Anacronismos:</strong> Si tu novela transcurre en 1995, el protagonista no puede sacar un smartphone ni buscar algo en Wikipedia.</li>
+                <li><strong>Errores Geográficos:</strong> Decir que alguien viajó de Madrid a París en 2 horas en coche es físicamente imposible.</li>
+                <li><strong>Errores Técnicos:</strong> Si describes el funcionamiento de un arma o un procedimiento médico, debe ser creíble. El lector experto se dará cuenta si fallas.</li>
+            </ul>
+
+            <h2>Agujeros de Guion (Plot Holes)</h2>
+            <p>¿Por qué el personaje no usó la llave que encontró en el capítulo 3 para abrir la puerta del capítulo 8? El editor es el encargado de señalar estos huecos lógicos que al autor, inmerso en su propia imaginación, se le pasaron por alto.</p>
+        </article>
+
+        <!-- CAPÍTULO 6 (ANTIGUO CAP 5) -->
+        <article id="ch6" class="chapter">
+            <h1>Capítulo 6: Herramientas y Recursos</h1>
+            <p>¿Qué utiliza un editor profesional para realizar su magia? No es solo Word y café.</p>
+
+            <h2>Las "Biblias" del Editor</h2>
+            <p>Un editor no adivina; consulta. Las fuentes de autoridad principales en español son:</p>
+            <ul>
+                <li><strong>La RAE (Real Academia Española):</strong> Diccionario de la lengua española (DLE) y el Diccionario panhispánico de dudas (DPD).</li>
+                <li><strong>Fundéu (Fundación del Español Urgente):</strong> Vital para neologismos y dudas modernas (internet, términos tecnológicos).</li>
+                <li><strong>Manuales de Estilo:</strong> Como el <em>Libro de estilo de la lengua española</em> o manuales específicos de editoriales grandes.</li>
+            </ul>
+
+            <h2>Software y Tecnología</h2>
+            <ul>
+                <li><strong>Control de Cambios:</strong> La herramienta fundamental de Word o Google Docs para que el autor pueda ver (y aceptar o rechazar) cada modificación.</li>
+                <li><strong>Macros:</strong> Pequeños programas que automatizan tareas repetitivas (ej: cambiar todos los guiones cortos por rayas de diálogo automáticamente).</li>
+                <li><strong>PerfectIt:</strong> Software de consistencia que busca errores de unificación (ej: si escribiste "Whisky" en la pág. 10 y "Whiskey" en la pág. 200).</li>
+            </ul>
+        </article>
+
+        <!-- CONCLUSIÓN -->
+        <article id="conclusion" class="chapter">
+            <h1>Conclusión: El Valor del Pulido</h1>
+            <p>Al final del día, la edición es un acto de respeto hacia el lector. Un libro sin errores, con un ritmo fluido y una estructura sólida, permite que el lector se sumerja en la historia sin tropezar con las palabras.</p>
+            <p>Invertir en una buena edición (ya sea contratando a un profesional o aprendiendo a hacerlo tú mismo con rigor) es lo que diferencia a un manuscrito amateur de una obra profesional.</p>
+            <p>Tu historia merece ser contada, pero también merece ser leída con claridad. ¡Buena suerte en tu proceso de edición!</p>
+            <div style="margin-top: 3rem; text-align: center; color: #888;">
+                <p><em>Fin del Documento</em></p>
+            </div>
+        </article>
+
+        <!-- Navigation Footer -->
+        <div class="footer-nav">
+            <button id="prevBtn" class="nav-btn" onclick="navigate(-1)">Anterior</button>
+            <button id="nextBtn" class="nav-btn" onclick="navigate(1)">Siguiente</button>
+        </div>
+
+    </main>
+
+    <script>
+        const chapters = ['intro', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'conclusion'];
+        let currentChapterIndex = 0;
+
+        function showChapter(chapterId) {
+            // Hide all chapters
+            document.querySelectorAll('.chapter').forEach(el => el.classList.remove('active'));
+            // Remove active class from buttons
+            document.querySelectorAll('.toc button').forEach(el => el.classList.remove('active'));
+
+            // Show selected chapter
+            document.getElementById(chapterId).classList.add('active');
+            
+            // Highlight button
+            const btn = document.querySelector(`.toc button[onclick="showChapter('${chapterId}')"]`);
+            if(btn) btn.classList.add('active');
+
+            // Update index
+            currentChapterIndex = chapters.indexOf(chapterId);
+            updateNavButtons();
+
+            // Scroll to top on mobile or desktop content area
+            document.querySelector('.content-area').scrollTop = 0;
+            window.scrollTo(0,0);
+        }
+
+        function navigate(direction) {
+            let newIndex = currentChapterIndex + direction;
+            if (newIndex >= 0 && newIndex < chapters.length) {
+                showChapter(chapters[newIndex]);
+            }
+        }
+
+        function updateNavButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentChapterIndex === 0;
+            nextBtn.disabled = currentChapterIndex === chapters.length - 1;
+
+            if(currentChapterIndex === chapters.length - 1) {
+                nextBtn.innerText = "Finalizar";
+            } else {
+                nextBtn.innerText = "Siguiente";
+            }
+        }
+
+        // Initialize
+        updateNavButtons();
+    </script>
+</body>
+</html>
